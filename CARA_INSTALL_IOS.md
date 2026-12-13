@@ -1,43 +1,39 @@
-# Cara Pasang Aplikasi ke iPhone (Sekali Pindah Langsung Jadi Aplikasi)
+# Cara Pasang Aplikasi Offline Music ke iPhone
 
-Karena Apple mengunci kompilator iOS (Xcode) hanya di macOS, PC Windows tidak bisa menghasilkan file `.ipa` secara offline sendirian. Supaya kamu **tidak perlu punya Mac** dan **tidak perlu `flutter run`**, proyek ini sudah dilengkapi perakit `.ipa` otomatis di cloud (GitHub Actions macOS) + dukungan penuh **iOS File Sharing**.
-
----
-
-## Langkah 1 — Dapatkan File `OfflineMusic-iOS.ipa` (Gratis, Tanpa Mac)
-
-1. Buka **https://github.com/new** di browser, buat repositori kosong baru (misalnya `musicplayer` — boleh pilih **Private** atau **Public**, jangan centang *Add a README*).
-2. Di folder proyek `D:\musicplayer`, klik dua kali file **`SIAPKAN_IPA_IOS.bat`**.
-3. Tempel URL repositori GitHub tadi (contoh: `https://github.com/username/musicplayer.git`), lalu tekan **Enter**.
-4. Browser akan otomatis membuka tab **Actions** di GitHub kamu. Tunggu sekitar **3–5 menit** sampai proses **Build iOS IPA (Offline Music)** selesai (centang hijau).
-5. Klik hasil build tersebut → di bagian paling bawah (**Artifacts**), klik **`OfflineMusic-iOS-IPA`** → ekstrak ZIP-nya sekali, dan kamu akan mendapatkan **`OfflineMusic-iOS.ipa`**.
+Tersedia **2 cara**—pilih **Cara 1 (iOS PWA)** yang paling praktis tanpa kabel, tanpa Sideloadly, tanpa iTunes, dan tidak pernah kedaluwarsa 7 hari!
 
 ---
 
-## Langkah 2 — Pasang `OfflineMusic-iOS.ipa` ke iPhone dari Windows
+## Cara 1 (Direkomendasikan) — iOS PWA (*Tanpa Kabel, Tanpa Sideloadly, Permanen*)
 
-Kamu tidak perlu akun Apple Developer berbayar (\$99/tahun). Cukup pakai Apple ID biasa dan aplikasi gratis **Sideloadly** di Windows:
+Versi iOS PWA sudah disiapkan di folder `docs/` dan terhubung ke GitHub Pages repositori Anda.
 
-1. Unduh & pasang **Sideloadly** dari **https://sideloadly.io/** (pastikan iTunes & iCloud versi web Apple juga terpasang sesuai petunjuk di halaman Sideloadly).
-2. Hubungkan iPhone ke PC Windows dengan kabel data, lalu ketuk **Percayai (Trust)** di layar iPhone.
-3. Buka **Sideloadly**:
-   - Tarik file **`OfflineMusic-iOS.ipa`** ke kotak **IPA** di Sideloadly.
-   - Masukkan alamat email **Apple ID** kamu.
-   - Klik **Start** (masukkan password / kode 2FA Apple ID jika diminta pertama kali).
-4. Setelah 100% selesai, khusus pemakaian pertama kali di iPhone:
-   - Buka **Pengaturan → Umum → VPN & Manajemen Perangkat** → pilih Apple ID kamu → ketuk **Percayai (Trust)**.
-   - Untuk **iOS 16 ke atas**, aktifkan juga **Pengaturan → Privasi & Keamanan → Mode Pengembang (Developer Mode)** sekali saja.
-5. **Selesai!** Aplikasi **Offline Music** sudah terpasang mandiri di Home Screen iPhone tanpa perlu dicolok ke komputer lagi.
+### 1. Aktifkan GitHub Pages Sekali Saja (di Browser PC / HP)
+1. Buka halaman pengaturan Pages repo Anda:
+   **https://github.com/samssss1/musicplayer/settings/pages**
+   *(Catatan: Jika repo Anda masih **Private** di akun GitHub gratis, ubah dulu ke **Public** lewat `Settings → General → Danger Zone → Change repository visibility → Change to public`, karena GitHub gratis hanya mengaktifkan Pages di repo Public. Kode aplikasi ini 100% aman tanpa rahasia/password apa pun.)*
+2. Pada bagian **Build and deployment → Source**:
+   - Pilih **Deploy from a branch**, lalu pilih branch **`main`** dan folder **`/docs`**, kemudian klik **Save** *(atau pilih **GitHub Actions**)*.
+3. Tunggu sekitar **30–60 detik** sampai link berikut aktif:
+   👉 **https://samssss1.github.io/musicplayer/**
 
-> **Tips alternatif:** File `OfflineMusic-iOS.ipa` yang sama juga kompatibel langsung dengan **SideStore**, **AltStore**, **LiveContainer**, maupun **TrollStore** (cukup kirim `.ipa` ke iPhone lalu buka lewat aplikasi tersebut).
+### 2. Pasang ke Home Screen iPhone
+1. Buka **Safari** di iPhone Anda, lalu kunjungi:
+   **https://samssss1.github.io/musicplayer/**
+2. Ketuk tombol **Share (`⬆️`)** di bar bawah Safari.
+3. Geser ke bawah lalu pilih **Tambah ke Layar Utama (*Add to Home Screen*)** → ketuk **Tambah (*Add*)**.
+4. **Selesai!** Ikon **Offline Music** langsung muncul di Home Screen iPhone Anda:
+   - Terbuka **layar penuh** tanpa bar Safari (persis aplikasi native).
+   - Ketuk **Pilih Lagu dari File iPhone (`+`)** untuk memasukkan banyak lagu (`MP3`, `M4A`, `FLAC`, `WAV`, `OGG`) sekaligus beserta file lirik `.lrc`.
+   - Semua lagu tersimpan di database internal iPhone (*IndexedDB*) sehingga **100% tetap jalan saat Mode Pesawat / tanpa kuota**.
+   - Mendukung kontrol musik di **Lock Screen & Control Center iPhone**, **Equalizer 5-Pita**, **Sleep Timer**, dan **Lirik Sinkron `.lrc`**.
+   - **Permanen** (tidak pernah mati setiap 7 hari).
 
 ---
 
-## Langkah 3 — Pindah Ratusan Lagu Sekaligus ke iPhone
+## Cara 2 (Opsional) — Pasang File Native `OfflineMusic-iOS.ipa` via Sideloadly
 
-Aplikasi sudah dikonfigurasi agar muncul otomatis di aplikasi **File** iOS dan **File Sharing** Windows:
-
-- **Langsung di iPhone (AirDrop / aplikasi File):**
-  Buka aplikasi **File (Files) → Di iPhone Saya (On My iPhone) → Offline Music**, lalu taruh file lagu (`MP3`, `FLAC`, `M4A`, `WAV`, `AAC`, `OGG`, `OPUS`) maupun lirik (`.lrc`). Begitu kamu membuka **Offline Music**, semua lagu & lirik otomatis terdeteksi!
-- **Dari PC Windows (iTunes / aplikasi Apple Devices):**
-  Colok iPhone → buka menu **Berbagi File (File Sharing) → Offline Music** → seret seluruh file lagu & `.lrc` dari folder musik PC kamu ke sana. Saat aplikasi dibuka di iPhone, seluruh koleksi langsung masuk otomatis.
+Jika suatu saat Anda ingin memasang file `OfflineMusic-iOS.ipa` yang sudah terakit di GitHub Actions:
+1. Agar `<no devices detected>` di Sideloadly hilang, instal driver USB Apple terlebih dahulu (paling praktis lewat **3uTools** di https://www.3u.com/ → *Install Apple Driver*, atau instal iTunes versi web dari https://sideloadly.io/#download).
+2. Colok iPhone dengan kabel data → ketuk **Percayai (Trust)** di layar iPhone.
+3. Di **Sideloadly**, pilih `OfflineMusic-iOS.ipa`, masukkan Apple ID, klik **Start**, lalu percayai profil di *Pengaturan → Umum → VPN & Manajemen Perangkat*.

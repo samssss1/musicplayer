@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Offline Music" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Offline Music</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Banner proses impor -->
+    <div id="busy-bar" class="busy-bar hidden">
+      <div class="spinner-sm"></div>
+      <span id="busy-label">Mengimpor lagu…</span>
+    </div>
+
+    <!-- Area layar utama -->
+    <main id="screen-root" class="screen-root"></main>
+
+    <!-- Dock bawah: Mini Player + Bottom Nav -->
+    <div class="bottom-dock">
+      <div id="mini-player" class="mini-player hidden"></div>
+      <nav class="bottom-nav" aria-label="Navigasi Utama">
+        <button class="nav-btn active" data-tab="home" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 3.2 3 10.4V21h6v-6h6v6h6V10.4L12 3.2z"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-btn" data-tab="search" type="button">
+          <svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 0 4.75 13.3l4.22 4.23 1.42-1.42-4.23-4.22A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></svg>
+          <span>Cari</span>
+        </button>
+        <button class="nav-btn" data-tab="library" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 4h2v16H4V4zm5 0h2v16H9V4zm5.2 .4 5.6 15-1.87.7-5.6-15 1.87-.7z"/></svg>
+          <span>Koleksi</span>
+        </button>
+        <button class="nav-btn" data-tab="discover" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.9 6.1-2.3 5.5-5.5 2.3 2.3-5.5 5.5-2.3zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+          <span>Jelajah</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Layar Penuh Now Playing -->
+    <div id="now-playing-modal" class="np-modal hidden" aria-hidden="true"></div>
+
+    <!-- Bottom Sheet serbaguna -->
+    <div id="sheet-backdrop" class="sheet-backdrop hidden">
+      <div id="sheet-box" class="sheet-box" role="dialog"></div>
+    </div>
+
+    <!-- Toast notifikasi -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <!-- Input file tersembunyi untuk pemilih File iOS -->
+  <input id="file-picker" type="file" multiple accept="audio/*,.mp3,.m4a,.aac,.flac,.wav,.ogg,.opus,.aiff,.aif,.lrc" class="sr-only" />
+  <input id="lrc-picker" type="file" accept=".lrc,.txt,text/plain" class="sr-only" />
+  <audio id="audio-el" playsinline preload="auto"></audio>
+
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
